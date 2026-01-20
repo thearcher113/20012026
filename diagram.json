@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "author": "ภัทรพล เลขที่ 14",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 115.2, "left": -4.76, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -61.2, "left": 13.4, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 24,
+      "left": 47.45,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 409.6,
+      "left": 130.4,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 445.42, "left": -112.88, "attrs": {} },
+    { "type": "wokwi-led", "id": "led2", "top": -61.2, "left": 167, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 24,
+      "left": 153.05,
+      "rotate": 90,
+      "attrs": { "value": "220000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "led1:C", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "esp:GND.1", "green", [ "h-124.8", "v210" ] ],
+    [ "esp:4", "led1:A", "green", [ "h19.2", "v-96" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-19.2", "v-95.9", "h-134.4", "v-38.4" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-38.4", "v-134.2", "h28.8", "v-134.4" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-48", "v-134.1", "h48", "v-172.8" ] ],
+    [ "imu1:VCC", "esp:3V3", "red", [ "v-307.2", "h0.08" ] ],
+    [ "imu1:AD0", "esp:GND.1", "green", [ "v0" ] ],
+    [ "imu1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "imu1:INT", "esp:27", "green", [ "v0" ] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "h-163.2", "v-172.8" ] ],
+    [ "imu1:SDA", "esp:21", "green", [ "v-345.6", "h211.28", "v86.4" ] ],
+    [ "imu1:SCL", "esp:22", "green", [ "v-355.2", "h211.28", "v67.2" ] ],
+    [ "led2:C", "r2:1", "green", [ "v0" ] ],
+    [ "r2:2", "esp:GND.1", "green", [ "h0", "v27.6", "h-259.2", "v182.4" ] ],
+    [ "led2:A", "esp:16", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
